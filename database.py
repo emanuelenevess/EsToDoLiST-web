@@ -1,6 +1,7 @@
 import mysql.connector
 from mysql.connector import Error
 
+
 def conectar(): #TENTA SE CONECTAR AO BANCO DE DADOS
     try:
         conexao = mysql.connector.connect(
@@ -138,6 +139,28 @@ def apagar_tarefa(idtarefa):
           cursor.close()
           conexao.close()
 
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+# FUNÇÃO BUSCAR TAREFA    ----------------------------------------------------------------------------------------
+def buscar_tarefa(idtarefa):
+     conexao, cursor = conectar()
+     if conexao is None:
+          return None 
+     try:
+          sql = """
+                SELECT idTarefa AS idtarefa, dataPrazo AS data_prazo,
+                       nomeTarefa AS nome_tarefa, status, descricao, 
+                       categoria, prioridade
+                FROM tarefa WHERE idTarefa = %s
+                """
+          cursor.execute(sql, (idtarefa,))
+          return cursor.fetchone() #dicionário, ou None se não existir
+     except Error as erro:
+          print(f"ERRO! Falha ao buscar a tarefa: {erro}")
+          return None 
+     finally:
+          cursor.close()
+          conexao.close()
 
 
 
