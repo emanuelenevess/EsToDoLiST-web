@@ -1,7 +1,7 @@
 from datetime import date 
 from flask import Flask, render_template, request, session, redirect, flash
 from database import (consultar_tarefas, inserir_tarefa, buscar_tarefa,
-                      concluir_tarefa, alterar_tarefa, apagar_tarefa)
+                      concluir_tarefa, alterar_tarefa, apagar_tarefa, reabrir_tarefa)
 
 CATEGORIAS=["Escola","Trabalho", "Projetos", "Pessoal", "Saúde", "Outros"]
 
@@ -163,9 +163,18 @@ def editar(idtarefa):
           flash("Não foi possível atualizar a tarefa.")
       return redirect("/")
 
+# --------------------------------------
+# Rota reabrir tarefa
+@app.route("/reabrir/<int:idtarefa>", methods=["POST"])
+def reabrir(idtarefa):
+    if reabrir_tarefa(idtarefa): # se der certo = tarefa reaberta e botão cocnluir volta 
+        flash("Tarefa reaberta!", "sucesso!")
+    else: #se não der certo 
+        flash("Não foi possível reabrir a tarefa. Confira a conexão com o banco.", "error")
+        
+    return redirect("/")
 
 
-    
 # --------------------------------------
 # Tratamento de erro - Código 404
 @app.errorhandler(404)
