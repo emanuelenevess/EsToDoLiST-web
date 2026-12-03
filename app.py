@@ -9,7 +9,7 @@ app = Flask(__name__)
 app.secret_key = "joaopaulo"
 
 # Dados de acesso do ADMIN
-ADMIN_EMAIL = "emanuoliverneves@gmail.com"
+ADMIN_EMAIL = "emanueleneves@gmail.com"
 ADMIN_SENHA = "123456"
 
 # -----------------------------------------
